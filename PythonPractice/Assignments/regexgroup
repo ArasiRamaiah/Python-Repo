@@ -1,0 +1,113 @@
+'''
+Easy way to remember: 
+group(0) = everything matched, 
+while group(1), 
+group(2), etc.
+ = the individual 
+ parentheses/capturing groups.
+ '''
+import re
+m=re.search(r'(\w+) (\w+)','Hello World')
+print(m.group(0),m.group(1),m.group(2))
+m=re.search(r'(\d{3})-(\d{2})-(\d{4})','123-24-7672')
+print(m.group(1),m.group(2),m.group(3))
+m=re.match(r'(abc)(\d)+','abc123')
+print(m.group(1),m.group(2)) #abc 3
+'''
+Even though (\d)+ matches 123, group(2) contains only 3, because the capturing group is repeated. Each repetition replaces the previous captured value.
+
+So the output is:
+
+abc 3
+Why not abc 123?
+
+Because:
+
+(\d)+
+
+means:
+
+(\d) → 1
+(\d) → 2
+(\d) → 3
+
+The same capturing group is reused, so the last captured value is 3.
+If you want the entire 123 as one group, use:
+
+m = re.match(r'(abc)(\d+)', 'abc123')
+
+print(m.group(1), m.group(2))
+'''
+
+m=re.search(r'(Hi|Hello) (\w+)','Hello John')
+print(m.group(1),m.group(2))#Hello John
+
+m=re.search(r'(colou?r)','color')
+print(m.group(1)) #Hello John
+
+m=re.search(r'(start).*(end)','start middle end')
+print(m.group(1),m.group(2))
+'''
+There are two capturing groups:
+(start) → captures the word start
+.* → matches anything, including spaces and letters, zero or more times
+(end) → captures the word end
+So the string:
+start middle end
+matches like this:
+(start) (.*) (end)
+   ↓       ↓      ↓
+ start   middle   end
+2. What does each group contain?
+m.group(1)
+is the first parentheses:
+start
+And:
+m.group(2)
+is the second parentheses:
+end
+Therefore:
+start end
+if we want to print .* we have to print put(.*)
+than it will be group(2)
+'''
+m=re.search(r'(\d{2}:(\d{2}))','12:30 PM')
+print(m.group(1),m.group(2))
+'''
+There are two capturing groups.
+
+(\d{2}:(\d{2}))
+ ↑       ↑
+Group 1  Group 2
+\d{2}
+\d = any digit (0-9)
+{2} = exactly 2 digits
+So it matches:
+12
+:
+Matches the literal colon:
+:
+(\d{2})
+This is Group 2, matching another 2 digits:
+30
+2. What does Group 1 contain?
+Group 1 is the outer parentheses:
+(\d{2}:(\d{2}))
+Therefore it captures the whole time:
+12:30
+So:
+m.group(1)
+gives:
+12:30
+3. What does Group 2 contain?
+Group 2 is the inner parentheses:
+(\d{2})
+It captures only:
+30
+So:
+m.group(2)
+gives:
+30
+Output
+12:30 30
+'''
